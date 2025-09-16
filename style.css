@@ -1,0 +1,270 @@
+/* google font - poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+*{
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      
+}
+
+
+.container{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url(nature-7310908_1280.jpg) ;
+    background-size: cover;
+    background-position: center;
+}
+.form{
+    position: absolute;
+    max-width: 430px;
+    width: 100%;
+    padding: 30px;
+    border-radius:12px;
+    color:#fff ;
+    background: transparent;
+    border: 2px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(10);
+
+    border: radius 12px;
+    padding: 30px 40;
+
+
+}
+.form.signup{
+    opacity: 0;
+    pointer-events: none;
+}
+.forms.show-signup .form.signup{
+     opacity: 1;
+    pointer-events: auto; 
+  }
+.forms.show-signup .form.login{
+     opacity: 0;
+    pointer-events: none; }
+
+header {
+  font-size: 28px;
+  font-weight: 600;
+  color: #f1f3f7;
+  text-align: center;
+}
+
+form {
+  margin-top: 30px;
+}
+
+form .field {
+position: relative;
+  height: 45px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.field input ,
+.field button{
+  height: 100%;
+  width: 100%;
+  border: none;
+   font-size: 16px;
+  font-weight: 400;
+  border-radius: 6px;
+}
+
+.field input {
+  padding: 0 15px;
+  border: 1px solid #0e95d3;
+}
+.eye-icon{
+    position: absolute;
+    top: 50px;
+    right:10px;
+    transform: translateY(-150%);
+    font-size:18px;
+    color: #8b8b8b;
+    cursor: pointer;
+    padding: 5px;
+
+}
+.field button{
+    color:white;
+    background-color: #0171d3;
+}
+
+.form-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.form-link span,
+.form-link  a {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.form a{
+    text-decoration: none;
+}
+
+.form a:hover{
+    text-decoration: underline;
+}
+
+.line{
+    position: relative;
+    height: 1px;
+    width: 100%;
+    margin: 36px 0;
+    background-color: #999292;
+}
+.line::before{
+    content: 'Or';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform:translate(-50%,-50%);
+    padding: 0 15px;
+    color:#232836;
+    text-decoration: none;
+}
+
+.social-login {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.separator::before,
+.separator::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ccc;
+  margin: 0 10px;
+}
+
+.separator span {
+  font-size: 14px;
+  color: #444;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+  
+}
+
+.social-icons-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.icon-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px; /* for rounded box */
+  background-color: #fff;
+  font-size: 22px;
+  text-decoration: none;
+  color: #333;
+  transition: 0.3s ease;
+}
+
+.icon-box:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+a{
+    outline: none;
+    text-decoration: none;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 40px 20px;
+    flex-direction: column;
+  }
+
+  .form {
+    width: 100%;
+    padding: 20px;
+  }
+
+  header {
+    font-size: 24px;
+  }
+
+  .field input,
+  .field button {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+
+  .form-link span,
+  .form-link a {
+    font-size: 13px;
+  }
+
+  .social-icons {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .icon-box {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .line::before {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    font-size: 20px;
+  }
+
+  .field input,
+  .field button {
+    font-size: 14px;
+  }
+
+  .form-link span,
+  .form-link a {
+    font-size: 12px;
+  }
+
+  .icon-box {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
+
+.terms {
+  font-size: 12px;
+  padding: 12px;
+}

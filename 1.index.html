@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login and signup form</title>
+    <!-- css -->
+     <link rel="stylesheet" href="style.css">
+    
+     <!-- boxicons css -->
+      
+
+   <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> 
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- login form -->
+  <section class="container forms">
+    <div class="form login">
+      <div class="form-content">
+        <header>Login</header>
+
+        <form onsubmit="return loginUser()">
+          <div class="field input-field">
+            <input type="email" placeholder="Email" class="input">
+             <i class='bx bx-envelope eye-icon' ></i>
+           
+          </div>
+
+          <div class="field input-field">
+            <input type="password" placeholder="password" class="password">
+           <i class='bx bx-hide  eye-icon'></i>
+          </div>
+
+
+          <div class="form-link">
+            <a href="#" class="forgot-pass">Forgot password?
+            </a>
+          </div>
+
+          
+          <div class="field button-field">
+          <button>Login</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="line"></div>
+
+       <div class="social-icons">
+                            <a href="https://accounts.google.com" target="_self" class="icon-box"><i class="fa-brands fa-google"></i></a>
+                            <a href="https://facebook.com" target="_self"class="icon-box"><i class="fa-brands fa-facebook-f"></i></a>   
+                            <a href="https://github.com/login" target="_self" class="icon-box"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://linkedin.com" target="_self"class="icon-box"><i class="fa-brands fa-linkedin-in"></i></a>
+                         
+                        </div>
+                         <div class="form-link">
+            <span style="color: white;">Don't have an account? <a href="#" class="link signup-link">Signup</a></span>
+          </div>
+      
+
+
+    </div>
+
+
+    <!-- Signup  form--> 
+
+     <div class="form signup">
+      <div class="form-content">
+        <header>Signup</header>
+        <!-- Signup Form -->
+<form onsubmit="return signupUser()">
+  <div class="field input-field">
+    <input type="email" placeholder="Enter your Email" class="signup-email input">
+    <i class='bx bx-envelope eye-icon' ></i>
+  </div>
+
+  <div class="field input-field">
+    <input type="password" placeholder="Create password" class="signup-password password">
+    <i class='bx bx-lock-alt eye-icon' ></i>
+  </div>
+
+  <div class="field input-field">
+    <input type="password" placeholder="Confirm Password" class="signup-repeat-password password">
+    <i class='bx bx-hide eye-icon'></i>
+  </div>
+
+  <div class="terms"><span><input type="checkbox"></span>  I agree to the terms of services</div>
+
+  <div class="field button-field">
+    <button type="submit">Signup</button>
+  </div>
+</form>
+
+      </div>
+
+      <div class="line"></div>
+
+       <div class="social-icons">
+                            <a href="https://accounts.google.com" target="_self" class="icon-box"><i class="fa-brands fa-google"></i></a>
+                            <a href="https://facebook.com" target="_self"class="icon-box"><i class="fa-brands fa-facebook-f"></i></a>   
+                            <a href="https://github.com/login" target="_self" class="icon-box"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://linkedin.com" target="_self"class="icon-box"><i class="fa-brands fa-linkedin-in"></i></a>
+                         
+                        </div>
+       <div class="form-link">
+            <span>Already  have an account? <a href="#" class="link signup-link">Login</a></span>
+          </div>
+
+
+    </div>
+  </section>
+
+
+  <!--  -->
+
+  <!-- JavaScript -->
+   <script>
+     const forms = document.querySelector(".forms"),
+        pwShowHide = document.querySelectorAll(".eye-icon"),
+        links = document.querySelectorAll(".link");
+
+  pwShowHide.forEach(eyeIcon => {
+    eyeIcon.addEventListener("click", () => {
+      let pwFields = eyeIcon.closest("form").querySelectorAll(".password");
+
+      pwFields.forEach(password => {
+        if (password.type === "password") {
+          password.type = "text";
+          eyeIcon.classList.replace("bx-hide", "bx-show");
+        } else {
+          password.type = "password";
+          eyeIcon.classList.replace("bx-show", "bx-hide");
+        }
+      });
+    });
+  });
+
+  links.forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      forms.classList.toggle("show-signup");
+    });
+  });
+  function loginUser() {
+  const email = document.querySelector('.login input[type="email"]').value;
+  const password = document.querySelector('.login input[type="password"]').value;
+
+  const storedEmail = localStorage.getItem("userEmail");
+  const storedPassword = localStorage.getItem("userPassword");
+
+  if (email === storedEmail && password === storedPassword) {
+    sessionStorage.setItem("loggedIn", "true");
+    window.location.href = "employee.html";
+  } else {
+    alert("Invalid email or password");
+  }
+
+  return false;
+}
+
+function signupUser() {
+  const email = document.querySelector('.signup-email').value;
+  const password = document.querySelector('.signup-password').value;
+  const repeatPassword = document.querySelector('.signup-repeat-password').value;
+
+  if (password !== repeatPassword) {
+    alert("Passwords do not match");
+    return false;
+  }
+
+  // Store credentials in localStorage
+  localStorage.setItem("userEmail", email);
+  localStorage.setItem("userPassword", password);
+  alert("Signup successful! You can now login.");
+  
+  // Switch to login form after signup
+  document.querySelector(".forms").classList.remove("show-signup");
+
+  return false; // prevent form from submitting
+}
+   </script>
+
+</body>
+</html>
