@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* Hero Section Styles */
+.hero-section {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.destination-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .hero-section {
+    background-attachment: scroll;
+  }
+}
+
+/* Auth Page Styles */
+.auth-container {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-form {
+  position: relative;
+  max-width: 430px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 12px;
+  color: #fff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.auth-form.signup {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-forms.show-signup .auth-form.signup {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.auth-forms.show-signup .auth-form.login {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.auth-header {
+  font-size: 28px;
+  font-weight: 600;
+  color: #f1f3f7;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-field {
+  position: relative;
+  height: 45px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.auth-field input,
+.auth-field button {
+  height: 100%;
+  width: 100%;
+  border: none;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 6px;
+}
+
+.auth-field input {
+  padding: 0 15px;
+  border: 1px solid #0e95d3;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.auth-field input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-field button {
+  color: white;
+  background-color: #0171d3;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.auth-field button:hover {
+  background-color: #0056b3;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #8b8b8b;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.form-link {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.form-link span,
+.form-link a {
+  font-size: 14px;
+  font-weight: 400;
+  color: white;
+}
+
+.form-link a {
+  text-decoration: none;
+  color: #0171d3;
+}
+
+.form-link a:hover {
+  text-decoration: underline;
+}
+
+.line {
+  position: relative;
+  height: 1px;
+  width: 100%;
+  margin: 36px 0;
+  background-color: #999292;
+}
+
+.line::before {
+  content: 'Or';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0 15px;
+  color: #232836;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.icon-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  font-size: 22px;
+  text-decoration: none;
+  color: #333;
+  transition: 0.3s ease;
+}
+
+.icon-box:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+.terms {
+  font-size: 12px;
+  padding: 12px;
+  color: white;
+}
+
+.terms input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+@media (max-width: 1024px) {
+  .auth-container {
+    padding: 40px 20px;
+  }
+
+  .auth-form {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .auth-header {
+    font-size: 24px;
+  }
+
+  .auth-field input,
+  .auth-field button {
+    font-size: 15px;
+    padding: 0 12px;
+  }
+
+  .social-icons {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .icon-box {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-header {
+    font-size: 20px;
+  }
+
+  .auth-field input,
+  .auth-field button {
+    font-size: 14px;
+  }
+
+  .icon-box {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+}
